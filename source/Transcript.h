@@ -61,6 +61,8 @@ public:
     std::set <uint32> alignGenes;
 
     Transcript(); //resets to 0
+    Transcript(const Transcript & t); //copy ctor: copies only the used exon rows (0..nExons), full scalar+STL copy
+    Transcript & operator=(const Transcript & t); //copy assignment: same optimization as the copy ctor
     void reset(); //reset to 0
     void resetMapG(); // reset map to 0
     void resetMapG(uint); // reset map to 0 for Lread bases
@@ -77,6 +79,7 @@ public:
     bool convertGenomeCigar(Genome &genOut, Transcript & A);
 
 private:
+    void copyPODused(const Transcript & t); //helper for copy ctor/assignment: see Transcript.cpp
 
 };
 

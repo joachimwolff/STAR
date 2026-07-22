@@ -56,6 +56,9 @@ if (extendToEnd) {//end to end extension
 };
 
 
+const double dNmmMax = double(nMMmax); //loop-invariant, hoisted out of the per-base loop
+const double nMMmaxBreak = min(pMMmax*double(Lprev+L), dNmmMax); //loop-invariant break threshold, hoisted
+
 for (int i=0;i<(int) L;i++) {
     iS=dR*i;
     iG=dG*i;
@@ -67,7 +70,7 @@ for (int i=0;i<(int) L;i++) {
         nMatch++;
         Score += scoreMatch;
         if (Score>trA->maxScore) {//record new maximum
-            if (nMM+nMMprev <= min(pMMmax*double(Lprev+i+1), double(nMMmax)) ) {//check nMM, if too many mismatches - do not record this maximum. Do not break - there might be still hope to make a long extension
+            if (nMM+nMMprev <= min(pMMmax*double(Lprev+i+1), dNmmMax) ) {//check nMM, if too many mismatches - do not record this maximum. Do not break - there might be still hope to make a long extension
                 trA->extendL=i+1;
                 trA->maxScore=Score;
                 trA->nMatch=nMatch;
@@ -75,7 +78,7 @@ for (int i=0;i<(int) L;i++) {
             };
         };
     } else {//MM
-        if (nMM+nMMprev >= min(pMMmax*double(Lprev+L), double(nMMmax)) ) {//there is no hope to extend it further, break
+        if (nMM+nMMprev >= nMMmaxBreak ) {//there is no hope to extend it further, break
             break;
         };
 
